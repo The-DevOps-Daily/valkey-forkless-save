@@ -1,0 +1,16 @@
+{
+  "datasets": {
+    "small": { "kind": "strings", "keys": 9000000, "value_size": 64 },
+    "lists-5k": { "kind": "lists", "lists": 3200, "list_len": 5000, "value_size": 56 },
+    "lists-50k": { "kind": "lists", "lists": 320, "list_len": 50000, "value_size": 56 },
+    "lists-500k": { "kind": "lists", "lists": 32, "list_len": 500000, "value_size": 56 }
+  },
+  "load": {
+    "strings": { "mode": "set", "rate": 20000, "conns": 16 },
+    "lists": { "mode": "lset", "rate": 2000, "conns": 8 }
+  },
+  "baseline_s": 8,
+  "after_s": 5,
+  "poll_ms": 20,
+  "seed": 20270101
+}

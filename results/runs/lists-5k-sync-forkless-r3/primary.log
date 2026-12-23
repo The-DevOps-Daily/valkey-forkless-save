@@ -1,0 +1,28 @@
+7:M 23 Dec 2026 16:55:53.651 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7:M 23 Dec 2026 16:55:53.651 * Valkey version=9.2.2, bits=64, commit=00000000, modified=0, pid=7, just started
+7:M 23 Dec 2026 16:55:53.651 * Configuration loaded
+7:M 23 Dec 2026 16:55:53.652 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7:M 23 Dec 2026 16:55:53.652 * monotonic clock: POSIX clock_gettime
+7:M 23 Dec 2026 16:55:53.652 * Running mode=standalone, port=7001.
+7:M 23 Dec 2026 16:55:53.653 * Static Module 'lua' successfully loaded (version 1)
+7:M 23 Dec 2026 16:55:53.653 * Server initialized
+7:M 23 Dec 2026 16:55:53.653 * Cleaning slot migration log in anticipation of a load operation.
+7:M 23 Dec 2026 16:55:53.653 * Loading RDB produced by Valkey version 9.2.2
+7:M 23 Dec 2026 16:55:53.653 * RDB age 2175 seconds
+7:M 23 Dec 2026 16:55:53.653 * RDB memory usage when created 893.34 Mb
+7:M 23 Dec 2026 16:55:56.989 * Done loading RDB, keys loaded: 3200, keys expired: 0, all fields expired hashes: 0.
+7:M 23 Dec 2026 16:55:56.989 * DB loaded from disk: 3.336 seconds
+7:M 23 Dec 2026 16:55:56.989 * Ready to accept connections tcp
+7:M 23 Dec 2026 16:56:05.465 * Replica 127.0.0.1:7002 asks for synchronization
+7:M 23 Dec 2026 16:56:05.465 * Partial resynchronization not accepted: Replication ID mismatch (Replica asked for '4de924987b08667aa2f9879fe2b2b4c39eb78c41', my replication IDs are 'fcf0aacb8e4d4fa42906961802ffe7a0473d2bb0' and '0000000000000000000000000000000000000000')
+7:M 23 Dec 2026 16:56:05.465 * Replication backlog created, my new replication IDs are '97947822709fc3574e695cace06288f54c1f6235' and '0000000000000000000000000000000000000000'
+7:M 23 Dec 2026 16:56:05.465 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync, compression: none, method: forkless
+7:M 23 Dec 2026 16:56:05.465 * forkless-save: beginning save to replicas: 127.0.0.1:7002 (client 28)
+7:M 23 Dec 2026 16:56:05.465 * Using forkless save for next backup
+7:M 23 Dec 2026 16:56:05.465 * forkless-save: background processor started
+7:M 23 Dec 2026 16:56:13.682 * forkless-save: replication done - primary_repl_offset: 1659187
+7:M 23 Dec 2026 16:56:13.682 * forkless-save: background processor finished. 3200 items processed. 
+7:M 23 Dec 2026 16:56:13.683 * forkless-save: completion proc - ok
+7:M 23 Dec 2026 16:56:13.683 * forkless-save: forkless save complete. 8 seconds.
+7:M 23 Dec 2026 16:56:13.683 * Streamed RDB transfer with replica 127.0.0.1:7002 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7:M 23 Dec 2026 16:56:13.683 * Synchronization with replica 127.0.0.1:7002 succeeded

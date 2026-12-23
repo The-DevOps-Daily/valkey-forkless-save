@@ -10,6 +10,10 @@ Windows, by the time a request was scheduled:
   during    operation start to the end of the primary's part (BGSAVE done, or
             the replica marked online on the primary)
   first_1s  the first second of the operation (where a fork pause lands)
+
+Memory peaks cover the operation start to 0.5 s after the primary's part
+ended; for a sync, *_to_replica_ready also covers the time until the replica
+had loaded the data.
 """
 import array
 import math
@@ -36,7 +40,7 @@ def pct(sorted_vals, q):
 def stats(lat_ns):
     s = sorted(lat_ns)
     ms = lambda v: None if v is None else round(v / 1e6, 3)  # noqa: E731
-    return {"n": len(s), "p50_ms": ms(pct(s, 50)), "p99_ms": ms(pct(s, 99)),
+    return {"n": len(s), "p50_ms": ms(pct(s, 50)), "p95_ms": ms(pct(s, 95)), "p99_ms": ms(pct(s, 99)),
             "p999_ms": ms(pct(s, 99.9)), "max_ms": ms(s[-1] if s else None),
             "over_10ms": sum(1 for v in s if v > 10e6), "over_50ms": sum(1 for v in s if v > 50e6)}
 
@@ -79,6 +83,11 @@ def analyze(run_dir):
                      "peak_anon_mb": round(peak / 2**20, 1),
                      "growth_mb": round((peak - statistics.median(base)) / 2**20, 1),
                      "samples_during": len(during)}
+    if "replica_done_ns" in ev:
+        # the whole sync, until the replica has loaded the data and serves it
+        whole = max(r["anon"] for r in rows if op <= r["t_ns"] <= ev["replica_done_ns"])
+        out["memory"]["peak_anon_to_replica_ready_mb"] = round(whole / 2**20, 1)
+        out["memory"]["growth_to_replica_ready_mb"] = round((whole - statistics.median(base)) / 2**20, 1)
     out["duration_s"] = {"primary": round((done - op) / 1e9, 2)}
     if "replica_done_ns" in ev:
         out["duration_s"]["replica_ready"] = round((ev["replica_done_ns"] - op) / 1e9, 2)

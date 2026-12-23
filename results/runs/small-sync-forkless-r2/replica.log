@@ -1,0 +1,31 @@
+7:M 23 Dec 2026 16:26:04.485 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7:M 23 Dec 2026 16:26:04.485 * Valkey version=9.2.2, bits=64, commit=00000000, modified=0, pid=7, just started
+7:M 23 Dec 2026 16:26:04.485 * Configuration loaded
+7:M 23 Dec 2026 16:26:04.485 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7:M 23 Dec 2026 16:26:04.485 * monotonic clock: POSIX clock_gettime
+7:M 23 Dec 2026 16:26:04.485 * Running mode=standalone, port=7002.
+7:M 23 Dec 2026 16:26:04.486 * Static Module 'lua' successfully loaded (version 1)
+7:M 23 Dec 2026 16:26:04.486 * Server initialized
+7:M 23 Dec 2026 16:26:04.486 * Ready to accept connections tcp
+7:S 23 Dec 2026 16:26:12.687 * Before turning into a replica, using my own primary parameters to synthesize a cached primary: I may be able to synchronize with the new primary with just a partial transfer.
+7:S 23 Dec 2026 16:26:12.687 * Connecting to PRIMARY 127.0.0.1:7001
+7:S 23 Dec 2026 16:26:12.687 * PRIMARY <-> REPLICA sync started
+7:S 23 Dec 2026 16:26:12.687 * REPLICAOF 127.0.0.1:7001 enabled (user request from 'id=3 addr=127.0.0.1:59072 laddr=127.0.0.1:7002 fd=10 name=*redacted* user=*redacted* lib-name= lib-ver=')
+7:S 23 Dec 2026 16:26:12.687 * Non blocking connect for SYNC fired the event.
+7:S 23 Dec 2026 16:26:12.687 * Primary replied to PING, replication can continue...
+7:S 23 Dec 2026 16:26:12.687 * Trying a partial resynchronization (request 393cb62a78aa7b1f869b0aadf9d2037b8dcaed86:1).
+7:S 23 Dec 2026 16:26:12.687 * Full resync from primary: 755a22ca55b5c45b2c5c21ed04acbd0d97e47e58:-1
+7:S 23 Dec 2026 16:26:12.690 * Replica main thread creating Bio thread to save RDB to disk
+7:S 23 Dec 2026 16:26:12.690 * Replica bio thread: PRIMARY <-> REPLICA sync: receiving streamed RDB from primary with EOF to disk
+7:S 23 Dec 2026 16:26:28.966 * Replica bio thread: Done downloading RDB
+7:S 23 Dec 2026 16:26:29.663 * Replica main thread detected RDB download completion in Bio thread
+7:S 23 Dec 2026 16:26:29.663 * Loading the RDB and finalizing primary-replica sync...
+7:S 23 Dec 2026 16:26:29.666 * Discarding previously cached primary state.
+7:S 23 Dec 2026 16:26:29.666 * PRIMARY <-> REPLICA sync: Loading DB in memory
+7:S 23 Dec 2026 16:26:29.666 * Cleaning slot migration log in anticipation of a load operation.
+7:S 23 Dec 2026 16:26:29.666 * RDB signature and version check passed. Flushing old data
+7:S 23 Dec 2026 16:26:29.666 * Loading RDB produced by Valkey version 9.2.2
+7:S 23 Dec 2026 16:26:29.666 * RDB age 17 seconds
+7:S 23 Dec 2026 16:26:29.666 * RDB memory usage when created 962.27 Mb
+7:S 23 Dec 2026 16:26:39.673 * Done loading RDB, keys loaded: 9000000, keys expired: 0, all fields expired hashes: 0.
+7:S 23 Dec 2026 16:26:39.673 * PRIMARY <-> REPLICA sync: Finished with success

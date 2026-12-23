@@ -1,0 +1,112 @@
+start 2026-12-23T16:19:07Z stamp 3d3150927fbf7c19
+small {"dbsize": 9000000, "used_memory": 1008933368, "used_memory_rss": 1055592448, "rdb_bytes": 709888988, "params": {"kind": "strings", "keys": 9000000, "value_size": 64}}
+lists-5k {"dbsize": 3200, "used_memory": 936716856, "used_memory_rss": 960102400, "rdb_bytes": 896285114, "params": {"kind": "lists", "lists": 3200, "list_len": 5000, "value_size": 56}}
+lists-50k {"dbsize": 320, "used_memory": 935424632, "used_memory_rss": 960626688, "rdb_bytes": 895939562, "params": {"kind": "lists", "lists": 320, "list_len": 50000, "value_size": 56}}
+lists-500k {"dbsize": 32, "used_memory": 935359544, "used_memory_rss": 959315968, "rdb_bytes": 895893993, "params": {"kind": "lists", "lists": 32, "list_len": 500000, "value_size": 56}}
+small-bgsave-fork-r1 ok
+small-bgsave-forkless-r1 ok
+small-sync-fork-r1 ok
+small-sync-forkless-r1 ok
+small-bgsave-forkless-r2 ok
+small-bgsave-fork-r2 ok
+small-sync-forkless-r2 ok
+small-sync-fork-r2 ok
+small-bgsave-fork-r3 ok
+small-bgsave-forkless-r3 ok
+small-sync-fork-r3 ok
+small-sync-forkless-r3 ok
+small-bgsave-forkless-r4 ok
+small-bgsave-fork-r4 ok
+small-sync-forkless-r4 ok
+small-sync-fork-r4 ok
+small-bgsave-fork-r5 ok
+small-bgsave-forkless-r5 ok
+small-sync-fork-r5 ok
+small-sync-forkless-r5 ok
+lists-5k-bgsave-fork-r1 ok
+lists-5k-bgsave-forkless-r1 ok
+lists-5k-bgsave-forkless-r2 ok
+lists-5k-bgsave-fork-r2 ok
+lists-5k-bgsave-fork-r3 ok
+lists-5k-bgsave-forkless-r3 ok
+lists-50k-bgsave-fork-r1 ok
+lists-50k-bgsave-forkless-r1 ok
+lists-50k-bgsave-forkless-r2 ok
+lists-50k-bgsave-fork-r2 ok
+lists-50k-bgsave-fork-r3 ok
+lists-50k-bgsave-forkless-r3 ok
+lists-500k-bgsave-fork-r1 ok
+lists-500k-bgsave-forkless-r1 ok
+lists-500k-bgsave-forkless-r2 ok
+lists-500k-bgsave-fork-r2 ok
+lists-500k-bgsave-fork-r3 ok
+lists-500k-bgsave-forkless-r3 ok
+lists-5k-sync-fork-r1 ok
+lists-5k-sync-forkless-r1 ok
+lists-5k-sync-forkless-r2 ok
+lists-5k-sync-fork-r2 ok
+lists-5k-sync-fork-r3 ok
+lists-5k-sync-forkless-r3 ok
+{"dataset": "lists-5k", "mode": "forkless", "clients": 1, "rep": 1, "stamp": "3d3150927fbf7c19", "save_s": 7.52, "writes": 10112, "max_wait_ms": 198.451, "p50_wait_ms": 0.042, "writes_over_10ms": 16, "writes_over_100ms": 6, "repeat_key_writes": 7028, "repeat_key_max_wait_ms": 0.531}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 2, "rep": 1, "stamp": "3d3150927fbf7c19", "save_s": 7.63, "writes": 14760, "max_wait_ms": 320.977, "p50_wait_ms": 0.059, "writes_over_10ms": 34, "writes_over_100ms": 17, "repeat_key_writes": 11586, "repeat_key_max_wait_ms": 199.343}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 4, "rep": 1, "stamp": "3d3150927fbf7c19", "save_s": 7.58, "writes": 15651, "max_wait_ms": 1031.003, "p50_wait_ms": 0.11, "writes_over_10ms": 62, "writes_over_100ms": 40, "repeat_key_writes": 12465, "repeat_key_max_wait_ms": 910.292}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 8, "rep": 1, "stamp": "3d3150927fbf7c19", "save_s": 7.61, "writes": 17206, "max_wait_ms": 6631.324, "p50_wait_ms": 0.111, "writes_over_10ms": 155, "writes_over_100ms": 37, "repeat_key_writes": 14019, "repeat_key_max_wait_ms": 6631.324}
+{"dataset": "lists-5k", "mode": "fork", "clients": 8, "rep": 1, "stamp": "3d3150927fbf7c19", "save_s": 9.67, "writes": 141217, "max_wait_ms": 5.043, "p50_wait_ms": 0.461, "writes_over_10ms": 0, "writes_over_100ms": 0, "repeat_key_writes": 138017, "repeat_key_max_wait_ms": 5.043}
+{"dataset": "small", "mode": "forkless", "clients": 8, "rep": 1, "stamp": "3d3150927fbf7c19", "save_s": 17.9, "writes": 190959, "max_wait_ms": 7.004, "p50_wait_ms": 0.509, "writes_over_10ms": 0, "writes_over_100ms": 0, "repeat_key_writes": 2042, "repeat_key_max_wait_ms": 4.195}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 1, "rep": 2, "stamp": "3d3150927fbf7c19", "save_s": 7.51, "writes": 9211, "max_wait_ms": 202.383, "p50_wait_ms": 0.044, "writes_over_10ms": 27, "writes_over_100ms": 9, "repeat_key_writes": 6174, "repeat_key_max_wait_ms": 0.595}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 2, "rep": 2, "stamp": "3d3150927fbf7c19", "save_s": 7.55, "writes": 14112, "max_wait_ms": 285.772, "p50_wait_ms": 0.052, "writes_over_10ms": 39, "writes_over_100ms": 21, "repeat_key_writes": 10948, "repeat_key_max_wait_ms": 0.567}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 4, "rep": 2, "stamp": "3d3150927fbf7c19", "save_s": 7.63, "writes": 18396, "max_wait_ms": 2171.731, "p50_wait_ms": 0.091, "writes_over_10ms": 77, "writes_over_100ms": 19, "repeat_key_writes": 15200, "repeat_key_max_wait_ms": 9.456}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 8, "rep": 2, "stamp": "3d3150927fbf7c19", "save_s": 7.6, "writes": 19497, "max_wait_ms": 3622.543, "p50_wait_ms": 0.125, "writes_over_10ms": 291, "writes_over_100ms": 32, "repeat_key_writes": 16303, "repeat_key_max_wait_ms": 3622.543}
+{"dataset": "lists-5k", "mode": "fork", "clients": 8, "rep": 2, "stamp": "3d3150927fbf7c19", "save_s": 9.68, "writes": 134393, "max_wait_ms": 6.492, "p50_wait_ms": 0.473, "writes_over_10ms": 0, "writes_over_100ms": 0, "repeat_key_writes": 131193, "repeat_key_max_wait_ms": 6.492}
+{"dataset": "small", "mode": "forkless", "clients": 8, "rep": 2, "stamp": "3d3150927fbf7c19", "save_s": 17.81, "writes": 191482, "max_wait_ms": 5.759, "p50_wait_ms": 0.505, "writes_over_10ms": 0, "writes_over_100ms": 0, "repeat_key_writes": 2051, "repeat_key_max_wait_ms": 3.27}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 1, "rep": 3, "stamp": "3d3150927fbf7c19", "save_s": 7.48, "writes": 7786, "max_wait_ms": 186.05, "p50_wait_ms": 0.05, "writes_over_10ms": 33, "writes_over_100ms": 13, "repeat_key_writes": 4858, "repeat_key_max_wait_ms": 0.627}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 2, "rep": 3, "stamp": "3d3150927fbf7c19", "save_s": 7.56, "writes": 15592, "max_wait_ms": 314.358, "p50_wait_ms": 0.057, "writes_over_10ms": 34, "writes_over_100ms": 17, "repeat_key_writes": 12413, "repeat_key_max_wait_ms": 4.433}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 4, "rep": 3, "stamp": "3d3150927fbf7c19", "save_s": 7.54, "writes": 17256, "max_wait_ms": 4047.254, "p50_wait_ms": 0.107, "writes_over_10ms": 52, "writes_over_100ms": 28, "repeat_key_writes": 14064, "repeat_key_max_wait_ms": 4047.254}
+{"dataset": "lists-5k", "mode": "forkless", "clients": 8, "rep": 3, "stamp": "3d3150927fbf7c19", "save_s": 7.69, "writes": 18204, "max_wait_ms": 6168.254, "p50_wait_ms": 0.128, "writes_over_10ms": 633, "writes_over_100ms": 24, "repeat_key_writes": 15011, "repeat_key_max_wait_ms": 6168.254}
+{"dataset": "lists-5k", "mode": "fork", "clients": 8, "rep": 3, "stamp": "3d3150927fbf7c19", "save_s": 9.74, "writes": 141898, "max_wait_ms": 6.357, "p50_wait_ms": 0.462, "writes_over_10ms": 0, "writes_over_100ms": 0, "repeat_key_writes": 138698, "repeat_key_max_wait_ms": 6.357}
+{"dataset": "small", "mode": "forkless", "clients": 8, "rep": 3, "stamp": "3d3150927fbf7c19", "save_s": 18.52, "writes": 202004, "max_wait_ms": 6.071, "p50_wait_ms": 0.496, "writes_over_10ms": 0, "writes_over_100ms": 0, "repeat_key_writes": 2238, "repeat_key_max_wait_ms": 3.518}
+lists-500k-bgsave-fork-r1 {'primary': 7.89} 1001.2 0.615
+lists-500k-bgsave-fork-r2 {'primary': 7.85} 1001.2 0.607
+lists-500k-bgsave-fork-r3 {'primary': 7.81} 1001.4 0.612
+lists-500k-bgsave-forkless-r1 {'primary': 7.47} 910.2 7095.125
+lists-500k-bgsave-forkless-r2 {'primary': 7.5} 910.2 7070.955
+lists-500k-bgsave-forkless-r3 {'primary': 7.53} 910.2 7122.471
+lists-50k-bgsave-fork-r1 {'primary': 7.7} 1000.0 0.577
+lists-50k-bgsave-fork-r2 {'primary': 7.76} 1000.4 0.589
+lists-50k-bgsave-fork-r3 {'primary': 7.98} 1002.3 0.626
+lists-50k-bgsave-forkless-r1 {'primary': 7.57} 910.5 6767.277
+lists-50k-bgsave-forkless-r2 {'primary': 7.57} 910.5 6951.451
+lists-50k-bgsave-forkless-r3 {'primary': 7.51} 910.5 7035.752
+lists-5k-bgsave-fork-r1 {'primary': 7.73} 1001.9 0.425
+lists-5k-bgsave-fork-r2 {'primary': 7.72} 1001.4 0.575
+lists-5k-bgsave-fork-r3 {'primary': 7.76} 1001.6 0.622
+lists-5k-bgsave-forkless-r1 {'primary': 7.55} 912.0 5599.583
+lists-5k-bgsave-forkless-r2 {'primary': 7.62} 912.0 4974.497
+lists-5k-bgsave-forkless-r3 {'primary': 7.54} 912.0 5312.158
+lists-5k-sync-fork-r1 {'primary': 8.35, 'replica_ready': 12.3} 1009.2 0.654
+lists-5k-sync-fork-r2 {'primary': 8.03, 'replica_ready': 12.3} 1006.3 0.622
+lists-5k-sync-fork-r3 {'primary': 8.18, 'replica_ready': 12.14} 1007.7 0.61
+lists-5k-sync-forkless-r1 {'primary': 7.51, 'replica_ready': 11.15} 913.4 341.082
+lists-5k-sync-forkless-r2 {'primary': 7.45, 'replica_ready': 11.05} 913.4 427.871
+lists-5k-sync-forkless-r3 {'primary': 8.23, 'replica_ready': 12.18} 913.5 386.219
+small-bgsave-fork-r1 {'primary': 8.44} 1563.4 0.537
+small-bgsave-fork-r2 {'primary': 9.32} 1594.8 0.413
+small-bgsave-fork-r3 {'primary': 6.97} 1506.6 0.783
+small-bgsave-fork-r4 {'primary': 7.74} 1540.6 0.663
+small-bgsave-fork-r5 {'primary': 7.47} 1529.9 0.459
+small-bgsave-forkless-r1 {'primary': 17.22} 978.0 1.809
+small-bgsave-forkless-r2 {'primary': 16.17} 978.0 1.746
+small-bgsave-forkless-r3 {'primary': 18.09} 978.0 1.883
+small-bgsave-forkless-r4 {'primary': 17.15} 978.1 1.8
+small-bgsave-forkless-r5 {'primary': 18.12} 978.0 7.589
+small-sync-fork-r1 {'primary': 8.37, 'replica_ready': 18.63} 1578.8 1.141
+small-sync-fork-r2 {'primary': 8.34, 'replica_ready': 16.67} 1578.2 0.775
+small-sync-fork-r3 {'primary': 8.75, 'replica_ready': 17.91} 1591.8 0.995
+small-sync-fork-r4 {'primary': 8.55, 'replica_ready': 18.32} 1585.2 0.851
+small-sync-fork-r5 {'primary': 8.57, 'replica_ready': 18.03} 1584.3 0.685
+small-sync-forkless-r1 {'primary': 15.93, 'replica_ready': 26.09} 985.9 1.87
+small-sync-forkless-r2 {'primary': 16.29, 'replica_ready': 26.99} 986.0 2.2
+small-sync-forkless-r3 {'primary': 16.58, 'replica_ready': 25.66} 986.1 2.031
+small-sync-forkless-r4 {'primary': 17.39, 'replica_ready': 27.55} 985.9 2.108
+small-sync-forkless-r5 {'primary': 17.11, 'replica_ready': 25.24} 986.1 27.333
+end 2026-12-23T17:01:21Z

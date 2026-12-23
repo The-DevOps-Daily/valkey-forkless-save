@@ -1,0 +1,12 @@
+date: 2026-12-23T15:54:45Z
+kernel: 6.8.0-155-generic
+cpu: Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz x 4
+mem_total_mb: 7941
+thp: always [madvise] never
+overcommit_memory: 1
+docker: 29.1.3
+cgroup: cgroup2fs
+go: go1.22.2
+image: valkey/valkey:9.2.2@sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d
+valkey: Valkey server v=9.2.2 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=8beffab66b468358
+disk: /dev/vda1 48G

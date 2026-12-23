@@ -48,8 +48,9 @@ def main():
         used = method_used(meta, d)
         if used != meta["mode"]:
             sys.exit("run %s wanted %s but used %s" % (meta["run"], meta["mode"], used))
-        if meta.get("check_rdb", {}).get("rc", 0) != 0 or meta.get("digest_match") is False:
-            sys.exit("run %s failed its data check" % meta["run"])
+        ok = (meta.get("check_rdb", {}).get("rc") == 0) if meta["op"] == "bgsave" else (meta.get("digest_match") is True)
+        if not ok:
+            sys.exit("run %s failed or is missing its data check" % meta["run"])
         ib, ia = meta["info_before"], meta["info_after"]
         rows.append({
             "run": meta["run"], "dataset": meta["dataset"], "op": meta["op"], "mode": meta["mode"],
@@ -59,13 +60,16 @@ def main():
             "used_memory_mb": round(int(ib["used_memory"]) / 2**20, 1),
             "baseline_anon_mb": a["memory"]["baseline_anon_mb"], "peak_anon_mb": a["memory"]["peak_anon_mb"],
             "growth_mb": a["memory"]["growth_mb"],
+            "peak_to_replica_ready_mb": a["memory"].get("peak_anon_to_replica_ready_mb"),
+            "growth_to_replica_ready_mb": a["memory"].get("growth_to_replica_ready_mb"),
+            "sched_over_50ms": a["latency"]["during"]["over_50ms"],
             "valkey_cow_mb": round(int(ia.get("rdb_last_cow_size", 0)) / 2**20, 1) if meta["op"] == "bgsave" else None,
             "fork_ms": round(int(ia.get("latest_fork_usec", 0)) / 1000, 1),
             "base_p99_ms": a["latency"]["baseline"]["p99_ms"], "base_max_ms": a["latency"]["baseline"]["max_ms"],
-            "p50_ms": a["latency"]["during"]["p50_ms"], "p99_ms": a["latency"]["during"]["p99_ms"],
+            "p50_ms": a["latency"]["during"]["p50_ms"], "p95_ms": a["latency"]["during"]["p95_ms"], "p99_ms": a["latency"]["during"]["p99_ms"],
             "p999_ms": a["latency"]["during"]["p999_ms"], "max_ms": a["latency"]["during"]["max_ms"],
             "first1s_max_ms": a["latency"]["first_1s"]["max_ms"],
-            "svc_p99_ms": a["service"]["during"]["p99_ms"], "svc_max_ms": a["service"]["during"]["max_ms"],
+            "base_p50_ms": a["latency"]["baseline"]["p50_ms"], "svc_p99_ms": a["service"]["during"]["p99_ms"], "svc_max_ms": a["service"]["during"]["max_ms"],
             "svc_over_50ms": a["service"]["during"]["over_50ms"], "writes_during": a["latency"]["during"]["n"],
             "rdb_mb": round(meta["rdb_out_bytes"] / 2**20, 1) if "rdb_out_bytes" in meta else None,
             "digest_match": meta.get("digest_match"),
@@ -91,8 +95,9 @@ def main():
         if not r["sweep"]:
             groups.setdefault((r["dataset"], r["op"], r["mode"]), []).append(r)
     metrics = ["duration_s", "replica_ready_s", "used_memory_mb", "baseline_anon_mb", "peak_anon_mb", "growth_mb",
-               "valkey_cow_mb", "fork_ms", "base_p99_ms", "base_max_ms", "p50_ms", "p99_ms", "p999_ms", "max_ms",
-               "first1s_max_ms", "svc_p99_ms", "svc_max_ms", "svc_over_50ms", "writes_during", "rdb_mb"]
+               "peak_to_replica_ready_mb", "growth_to_replica_ready_mb", "sched_over_50ms",
+               "valkey_cow_mb", "fork_ms", "base_p99_ms", "base_max_ms", "p50_ms", "p95_ms", "p99_ms", "p999_ms", "max_ms",
+               "first1s_max_ms", "base_p50_ms", "svc_p99_ms", "svc_max_ms", "svc_over_50ms", "writes_during", "rdb_mb"]
     summary = {"stamp": stamps.pop(), "groups": [], "probe": []}
     for k in sorted(groups):
         g = groups[k]
@@ -123,12 +128,16 @@ def main():
 
     out = ["# Summary", "", "Code stamp `%s`. Median over repetitions, range in brackets. Latency is per write, "
            "measured from its scheduled send time (open loop), for writes scheduled while the operation ran." % summary["stamp"], ""]
-    out += ["| dataset | op | mode | n | duration s | replica ready s | peak anon MB | growth MB | p50 ms | p99 ms | p99.9 ms | max ms | first 1 s max ms | slowest single write ms | baseline p99 ms |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    out += ["n = repetitions. Peak and growth: primary cgroup anon MiB from the command to 0.5 s after the primary's part "
+            "ended; for syncs, the 'to replica ready' columns run until the replica had loaded the data. Slowest single "
+            "write is from send to reply.", "",
+            "| dataset | op | mode | n | duration s | replica ready s | peak anon MiB | growth MiB | peak to replica ready MiB | growth to replica ready MiB | p50 ms | p95 ms | p99 ms | p99.9 ms | max ms | first 1 s max ms | slowest single write ms | baseline p99 ms |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for g in summary["groups"]:
-        out.append("| %s | %s | %s | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        out.append("| %s | %s | %s | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
             g["dataset"], g["op"], g["mode"], g["n"], cell(g, "duration_s", "%.2f"), cell(g, "replica_ready_s", "%.2f"),
-            cell(g, "peak_anon_mb", "%.0f"), cell(g, "growth_mb", "%.0f"), cell(g, "p50_ms", "%.2f"),
+            cell(g, "peak_anon_mb", "%.0f"), cell(g, "growth_mb", "%.0f"), cell(g, "peak_to_replica_ready_mb", "%.0f"),
+            cell(g, "growth_to_replica_ready_mb", "%.0f"), cell(g, "p50_ms", "%.2f"), cell(g, "p95_ms", "%.2f"),
             cell(g, "p99_ms", "%.2f"), cell(g, "p999_ms", "%.2f"), cell(g, "max_ms", "%.1f"),
             cell(g, "first1s_max_ms", "%.1f"), cell(g, "svc_max_ms", "%.1f"), cell(g, "base_p99_ms", "%.2f")))
     out += ["", "## Closed-loop probe (lists, single-write waits during BGSAVE)", "",

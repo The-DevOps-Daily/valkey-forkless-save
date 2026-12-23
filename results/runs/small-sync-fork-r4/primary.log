@@ -1,0 +1,25 @@
+7:M 23 Dec 2026 16:36:06.458 * oO0OoO0OoO0Oo Valkey is starting oO0OoO0OoO0Oo
+7:M 23 Dec 2026 16:36:06.458 * Valkey version=9.2.2, bits=64, commit=00000000, modified=0, pid=7, just started
+7:M 23 Dec 2026 16:36:06.458 * Configuration loaded
+7:M 23 Dec 2026 16:36:06.458 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+7:M 23 Dec 2026 16:36:06.458 * monotonic clock: POSIX clock_gettime
+7:M 23 Dec 2026 16:36:06.458 * Running mode=standalone, port=7001.
+7:M 23 Dec 2026 16:36:06.459 * Static Module 'lua' successfully loaded (version 1)
+7:M 23 Dec 2026 16:36:06.459 * Server initialized
+7:M 23 Dec 2026 16:36:06.459 * Cleaning slot migration log in anticipation of a load operation.
+7:M 23 Dec 2026 16:36:06.460 * Loading RDB produced by Valkey version 9.2.2
+7:M 23 Dec 2026 16:36:06.460 * RDB age 1005 seconds
+7:M 23 Dec 2026 16:36:06.460 * RDB memory usage when created 962.21 Mb
+7:M 23 Dec 2026 16:36:13.357 * Done loading RDB, keys loaded: 9000000, keys expired: 0, all fields expired hashes: 0.
+7:M 23 Dec 2026 16:36:13.357 * DB loaded from disk: 6.898 seconds
+7:M 23 Dec 2026 16:36:13.357 * Ready to accept connections tcp
+7:M 23 Dec 2026 16:36:21.765 * Replica 127.0.0.1:7002 asks for synchronization
+7:M 23 Dec 2026 16:36:21.765 * Partial resynchronization not accepted: Replication ID mismatch (Replica asked for '137a6500a7340c346430691c4bd38a2d29c43477', my replication IDs are 'f4f04de02d5b66af1677116a9abeb5f8fb1174c9' and '0000000000000000000000000000000000000000')
+7:M 23 Dec 2026 16:36:21.765 * Replication backlog created, my new replication IDs are '9f563facf33eeeadcb24ed615eb9ada5d272d0cb' and '0000000000000000000000000000000000000000'
+7:M 23 Dec 2026 16:36:21.765 * Starting BGSAVE for SYNC with target: replicas sockets using: normal sync, compression: none, method: fork
+7:M 23 Dec 2026 16:36:21.781 * Background RDB transfer started by pid 21 to pipe through parent process
+21:C 23 Dec 2026 16:36:30.200 * Fork CoW for RDB: current 593 MB, peak 593 MB, average 383 MB
+7:M 23 Dec 2026 16:36:30.200 * Diskless rdb transfer, done reading from pipe, 1 replicas still up.
+7:M 23 Dec 2026 16:36:30.300 * Background RDB transfer terminated with success
+7:M 23 Dec 2026 16:36:30.300 * Streamed RDB transfer with replica 127.0.0.1:7002 succeeded (socket). Waiting for REPLCONF ACK from replica to enable streaming
+7:M 23 Dec 2026 16:36:30.300 * Synchronization with replica 127.0.0.1:7002 succeeded

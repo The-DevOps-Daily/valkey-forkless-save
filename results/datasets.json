@@ -1,0 +1,51 @@
+{
+  "stamp": "3d3150927fbf7c19",
+  "image": "valkey/valkey:9.2.2@sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d",
+  "small": {
+    "dbsize": 9000000,
+    "used_memory": 1008933368,
+    "used_memory_rss": 1055592448,
+    "rdb_bytes": 709888988,
+    "params": {
+      "kind": "strings",
+      "keys": 9000000,
+      "value_size": 64
+    }
+  },
+  "lists-5k": {
+    "dbsize": 3200,
+    "used_memory": 936716856,
+    "used_memory_rss": 960102400,
+    "rdb_bytes": 896285114,
+    "params": {
+      "kind": "lists",
+      "lists": 3200,
+      "list_len": 5000,
+      "value_size": 56
+    }
+  },
+  "lists-50k": {
+    "dbsize": 320,
+    "used_memory": 935424632,
+    "used_memory_rss": 960626688,
+    "rdb_bytes": 895939562,
+    "params": {
+      "kind": "lists",
+      "lists": 320,
+      "list_len": 50000,
+      "value_size": 56
+    }
+  },
+  "lists-500k": {
+    "dbsize": 32,
+    "used_memory": 935359544,
+    "used_memory_rss": 959315968,
+    "rdb_bytes": 895893993,
+    "params": {
+      "kind": "lists",
+      "lists": 32,
+      "list_len": 500000,
+      "value_size": 56
+    }
+  }
+}
